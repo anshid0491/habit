@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Phosphor Icons for a premium look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i class="ph-fill ph-check-square-offset"></i>
+                <span>Productive</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="switchView('dashboard')">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchView('analytics')">
+                    <i class="ph ph-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchView('calendar')">
+                    <i class="ph ph-calendar-check"></i>
+                    <span>Calendar</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchView('settings')">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6D28D9&color=fff" alt="User">
+                </div>
+                <div class="user-info">
+                    <span class="name">Anshid</span>
+                    <span class="role">Pro Member</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div id="view-dashboard">
+                <header class="top-bar">
+                    <div class="welcome-text">
+                        <h1>Statistics</h1>
+                        <p>Monitor your progress with detailed analytics.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn glass" onclick="toggleTheme()" title="Toggle Day/Night">
+                            <i class="ph ph-sun-dim" id="theme-icon"></i>
+                        </button>
+                        <button class="icon-btn glass"><i class="ph ph-bell"></i></button>
+                        <button class="icon-btn glass"><i class="ph ph-magnifying-glass"></i></button>
+                    </div>
+                </header>
+
+                <!-- Actions Bar -->
+                <div class="actions-bar"
+                    style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="font-size: 1.5rem; font-weight: 600;">Today's Habits</h2>
+                    <button class="btn-primary" onclick="openModal()">
+                        <i class="ph ph-plus"></i> New Habit
+                    </button>
+                </div>
+
+                <!-- Habits List (Interactive) -->
+                <div class="habits-list" id="habits-list-container">
+                    <!-- JS will inject habit items here -->
+                </div>
+
+                <!-- Weekly Grid Section -->
+                <div class="card glass" id="weekly-progress-section" style="margin-bottom: 2rem;">
+                    <div class="card-header">
+                        <h3>Weekly Progress</h3>
+                        <span class="subtitle">Quick Check-in</span>
+                    </div>
+                    <div class="weekly-grid-container" id="weekly-grid">
+                        <!-- JS injected grid -->
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+
+                    <!-- Productivity Gauge Section -->
+                    <section class="card glass stats-card" id="productivity-section">
+                        <div class="card-header">
+                            <h3>Productivity</h3>
+                            <button class="more-btn"><i class="ph ph-dots-three"></i></button>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge">
+                                <div class="gauge-body">
+                                    <div class="gauge-fill"></div>
+                                    <div class="gauge-cover">
+                                        <div class="info-box">
+                                            <span class="percentage" id="productivity-score">80%</span>
+                                            <span class="label">Current Productivity</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mini-chart">
+                            <!-- Tiny trend line SVG or canvas here -->
+                            <div class="trend-label"><span class="success">↑ 20%</span> than previous day</div>
+                        </div>
+                    </section>
+
+                    <!-- Habits Ring Chart Section -->
+                    <section class="card glass habits-card" id="habits-section">
+                        <div class="card-header">
+                            <h3>Habits</h3>
+                            <span class="subtitle">Last 7 days</span>
+                        </div>
+                        <div class="ring-chart-container">
+                            <div class="multi-ring" id="habits-rings">
+                                <!-- JS will inject rings here -->
+
+                                <!-- Central Info -->
+                                <div class="center-info">
+                                    <i class="ph-fill ph-drop" style="color: var(--primary-blue);"></i>
+                                    <span class="habit-name">Drink water</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="created-habits-list" id="habits-legend">
+                            <!-- JS generated legend items -->
+                        </div>
+                    </section>
+
+                    <!-- Calendar Section -->
+                    <section class="card glass calendar-card" id="calendar-section">
+                        <div class="card-header">
+                            <h3>January 2026</h3> <!-- Dynamic -->
+                            <div class="calendar-nav">
+                                <button class="nav-btn" onclick="changeMonth(-1)"><i
+                                        class="ph ph-caret-left"></i></button>
+                                <button class="nav-btn" onclick="changeMonth(1)"><i
+                                        class="ph ph-caret-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- JS generated dates -->
+                        </div>
+                        <div class="calendar-legend">
+                            <div class="legend-item"><span class="dot done"></span> All Done</div>
+                            <div class="legend-item"><span class="dot partial"></span> Some Done</div>
+                        </div>
+                    </section>
+
+                    <!-- Additional Stats / Summary Text -->
+                    <section class="card glass summary-text-card">
+                        <p>You can do it! Just make sure you complete all your habits, and mark them Done in time ✓</p>
+                    </section>
+
+                </div> <!-- End Dashboard Grid -->
+            </div> <!-- End View: Dashboard -->
+
+            <!-- View: Analytics (Hidden by default) -->
+            <div id="view-analytics" class="hidden">
+                <header class="top-bar">
+                    <div class="welcome-text">
+                        <h1>Advanced Analytics</h1>
+                        <p>Track your long-term consistency.</p>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Weekly Graph -->
+                    <section class="card glass" style="grid-column: span 1;">
+                        <div class="card-header">
+                            <h3>Weekly Performance</h3>
+                            <span>Last 7 Days</span>
+                        </div>
+                        <div class="chart-container" id="weekly-chart"
+                            style="height: 250px; display: block; position: relative;">
+                            <!-- SVG injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Monthly Stats -->
+                    <section class="card glass" style="grid-column: span 1;">
+                        <div class="card-header">
+                            <h3>Monthly Overview</h3>
+                            <span>Current Month</span>
+                        </div>
+                        <div class="chart-container" style="display: block;">
+                            <div class="heatmap-grid" id="monthly-chart">
+                                <!-- Heatmap injected by JS -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <!-- View: Advanced Calendar (Hidden by default) -->
+            <div id="view-calendar" class="hidden">
+                <header class="top-bar">
+                    <div class="welcome-text">
+                        <h1>Calendar</h1>
+                        <p>Manage your schedule and history.</p>
+                    </div>
+                </header>
+
+                <div class="card glass calendar-full-card">
+                    <div class="card-header">
+                        <h2 id="full-calendar-title">January 2026</h2>
+                        <div class="calendar-nav big-nav">
+                            <button class="nav-btn" onclick="changeMonth(-1, 'full')"><i
+                                    class="ph ph-caret-left"></i></button>
+                            <button class="nav-btn" onclick="changeMonth(1, 'full')"><i
+                                    class="ph ph-caret-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid full-grid" id="full-calendar-grid">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Settings (Hidden by default) -->
+            <div id="view-settings" class="hidden">
+                <header class="top-bar">
+                    <div class="welcome-text">
+                        <h1>Settings</h1>
+                        <p>Manage app data and preferences.</p>
+                    </div>
+                </header>
+
+                <div class="card glass settings-card">
+                    <h3>Data Management</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        Save your habits locally or restore from a backup file.
+                    </p>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="exportData()">
+                            <i class="ph ph-download-simple"></i>
+                            Backup Data
+                        </button>
+
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="import-file" accept=".json" onchange="importData(this)">
+                            <button class="btn-primary"
+                                style="background: var(--bg-card); border-color: var(--glass-border);">
+                                <i class="ph ph-upload-simple"></i>
+                                Restore Data
+                            </button>
+                        </div>
+
+                        <button class="btn-primary" onclick="resetData()"
+                            style="background: rgba(239, 68, 68, 0.2); border-color: var(--accent-red); color: var(--accent-red);">
+                            <i class="ph ph-trash"></i>
+                            Reset All Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card glass settings-card" style="margin-top: 1.5rem;">
+                    <h3>About</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                        Advanced Habit Tracker v1.2<br>
+                        Built with 💜 using Vanilla JS & Glassmorphism.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Floating Bottom Action Bar -->
+    <div class="bottom-action-bar-container">
+        <div class="bottom-action-bar glass">
+            <button class="action-btn" onclick="openModal()" title="Add New Habit">
+                <i class="ph-bold ph-plus"></i>
+                <span>Add</span>
+            </button>
+            <button class="action-btn" onclick="completeAllToday()" title="Complete All for Today">
+                <i class="ph-bold ph-check-square"></i>
+                <span>Finish</span>
+            </button>
+            <button class="action-btn main-action" onclick="toggleQuickHabits()" title="Quick Habit Log">
+                <i class="ph-fill ph-lightning"></i>
+            </button>
+            <button class="action-btn" onclick="switchView('analytics')" title="View Analytics">
+                <i class="ph-bold ph-chart-line-up"></i>
+                <span>Stats</span>
+            </button>
+            <button class="action-btn" onclick="scrollToList()" title="Go to List">
+                <i class="ph-bold ph-list-bullets"></i>
+                <span>List</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Habit Popup (Hidden by default) -->
+    <div class="quick-habit-popup glass hidden" id="quick-habit-popup">
+        <div class="popup-header">
+            <h4>Quick Log</h4>
+            <button class="close-btn" onclick="toggleQuickHabits()"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="quick-habit-grid" id="quick-habit-grid">
+            <!-- JS will inject small habit icons here -->
+        </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal-overlay" id="add-habit-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3>Create New Habit</h3>
+                <button class="close-btn" onclick="closeModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" id="habit-name" placeholder="e.g. Meditate">
+                </div>
+
+                <div class="form-group">
+                    <label>Pick a Color</label>
+                    <div class="color-options">
+                        <div class="color-circle" style="background: #0ea5e9;" onclick="selectColor(this, '#0ea5e9')">
+                        </div>
+                        <div class="color-circle" style="background: #f59e0b;" onclick="selectColor(this, '#f59e0b')">
+                        </div>
+                        <div class="color-circle" style="background: #10b981;" onclick="selectColor(this, '#10b981')">
+                        </div>
+                        <div class="color-circle" style="background: #8b5cf6;" onclick="selectColor(this, '#8b5cf6')">
+                        </div>
+                        <div class="color-circle" style="background: #ef4444;" onclick="selectColor(this, '#ef4444')">
+                        </div>
+                        <div class="color-circle" style="background: #ec4899;" onclick="selectColor(this, '#ec4899')">
+                        </div>
+
+                        <!-- New Colors -->
+                        <div class="color-circle" style="background: #6500fd;" onclick="selectColor(this, '#06b6d4')">
+                        </div> <!-- Cyan -->
+                        <div class="color-circle" style="background: #0004ff;" onclick="selectColor(this, '#6366f1')">
+                        </div> <!-- Indigo -->
+                        <div class="color-circle" style="background: #ff8000;" onclick="selectColor(this, '#fb7185')">
+                        </div> <!-- Rose -->
+                        <div class="color-circle" style="background: #84cc16;" onclick="selectColor(this, '#84cc16')">
+                        </div> <!-- Lime -->
+                        <div class="color-circle" style="background: #f5006e;" onclick="selectColor(this, '#f97316')">
+                        </div> <!-- Orange -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose a Sticker</label>
+                    <div class="sticker-grid">
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-drop')"><i class="ph-fill ph-drop"></i>
+                        </div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-book-open')"><i
+                                class="ph-fill ph-book-open"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-person-simple-run')"><i
+                                class="ph-fill ph-person-simple-run"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-laptop')"><i
+                                class="ph-fill ph-laptop"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-moon')"><i class="ph-fill ph-moon"></i>
+                        </div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-barbell')"><i
+                                class="ph-fill ph-barbell"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-carrot')"><i
+                                class="ph-fill ph-carrot"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-briefcase')"><i
+                                class="ph-fill ph-briefcase"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-music-notes')"><i
+                                class="ph-fill ph-music-notes"></i></div>
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-paint-brush')"><i
+                                class="ph-fill ph-paint-brush"></i></div>
+
+                        <!-- New Stickers -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-flower-lotus')"><i
+                                class="ph-fill ph-flower-lotus"></i></div> <!-- Meditation -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-graduation-cap')"><i
+                                class="ph-fill ph-graduation-cap"></i></div> <!-- Study -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-sun')"><i class="ph-fill ph-sun"></i>
+                        </div> <!-- Wakeup -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-alarm')"><i class="ph-fill ph-alarm"></i>
+                        </div> <!-- Wakeup Alt -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-brain')"><i class="ph-fill ph-brain"></i>
+                        </div> <!-- Focus/Study -->
+
+                        <!-- Extra Requested Stickers -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-person-simple-tai-chi')"><i
+                                class="ph-fill ph-person-simple-tai-chi"></i></div> <!-- Yoga -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-bicycle')"><i
+                                class="ph-fill ph-bicycle"></i></div> <!-- Cycling -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-pencil-simple')"><i
+                                class="ph-fill ph-pencil-simple"></i></div> <!-- Journaling -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-game-controller')"><i
+                                class="ph-fill ph-game-controller"></i></div> <!-- Gaming -->
+
+                        <!-- User Requested Stickers -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-hands-praying')"><i
+                                class="ph-fill ph-hands-praying"></i></div> <!-- Prayer -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-tooth')"><i class="ph-fill ph-tooth"></i>
+                        </div> <!-- Teethfresh -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-bed')"><i class="ph-fill ph-bed"></i>
+                        </div> <!-- Bed -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-prohibit')"><i
+                                class="ph-fill ph-prohibit"></i></div> <!-- Not Alcohol -->
+                        <div class="sticker-opt" onclick="selectIcon(this, 'ph-sparkles')"><i
+                                class="ph-fill ph-sparkles"></i></div> <!-- Skincare -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveNewHabit()" style="width: 100%;">Create Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
